@@ -162,10 +162,8 @@ class TestMarkdownExport(ExportBase):
 
         folder = self.root / "reader"
         self.assertEqual(sorted(p.name for p in folder.iterdir()), ["Loose Notes.md", "The Book.md"])
-        # Readable like any file the process writes, not mkstemp's private 0600.
-        mask = os.umask(0)
-        os.umask(mask)
-        self.assertEqual((folder / "The Book.md").stat().st_mode & 0o777, 0o666 & ~mask)
+        # Readable by other tools, not mkstemp's private 0600.
+        self.assertEqual((folder / "The Book.md").stat().st_mode & 0o777, 0o644)
         text = (folder / "The Book.md").read_text(encoding="utf-8")
         self.assertTrue(text.startswith("# The Book\n\n*A. Writer*"))
         self.assertLess(text.index("from the second file"), text.index("from the first file"))

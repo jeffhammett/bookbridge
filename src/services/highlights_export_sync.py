@@ -58,20 +58,15 @@ def reader_export_dir(creds: dict, username: str, user_id) -> Optional[Path]:
     return target
 
 
-def _current_umask() -> int:
-    mask = os.umask(0)
-    os.umask(mask)
-    return mask
-
-
 def _write_atomic(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix=".bookbridge-", suffix=".md.tmp")
     try:
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(content)
-        # mkstemp creates 0600; give the file the permissions a plain write would.
-        os.chmod(tmp, 0o666 & ~_current_umask())
+        # mkstemp creates 0600; exported notes are meant to be read by other tools.
+        # (Reading the umask means setting it, which is unsafe with other threads.)
+        os.chmod(tmp, 0o644)
         os.replace(tmp, path)
     except Exception:
         try:
