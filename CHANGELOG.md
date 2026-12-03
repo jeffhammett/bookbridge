@@ -6,6 +6,15 @@ All notable changes to BookBridge will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **See your highlights on the book page, and keep them as Markdown.** In the New interface, a book's page
+  now has a **Highlights** section: your KOReader highlights and notes in reading order, grouped by chapter,
+  with **Download as Markdown**. Turn on **Highlights export** in My Integrations and BookBridge also keeps a
+  Markdown file per book in your own folder, updated on the highlight sync schedule. It only rewrites its own
+  part of each file, so notes you add around it stay; point the export folder at an Obsidian vault to read
+  them there. Off by default.
+
 ## [7.15.0] - 2026-12-01
 
 ### Added
